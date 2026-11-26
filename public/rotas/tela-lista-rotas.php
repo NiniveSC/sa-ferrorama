@@ -6,7 +6,9 @@ require_once __DIR__ . "/../../infra/permissoes.php";
 include "../../infra/conexao.php";
 
 $sql = "SELECT * FROM Rota";
-$resultado = $conexao->query($sql);
+$stmt = $conexao->prepare($sql);
+$stmt->execute();
+$resultado = $stmt->get_result();
 
 if (!$resultado) {
     die("Erro na consulta: " . $conexao->error);
@@ -53,6 +55,10 @@ if (!$resultado) {
                     </li>
                     <li class="nav-item mx-3">
                         <a class="nav-link" href="../relatorios/tela-relatorios.php">Relatórios</a>
+                    </li>
+
+                    <li class="nav-item mx-3">
+                        <a class="nav-link" href="../cep/consulta-cep.php">CEP</a>
                     </li>
 
                     <li class="nav-item dropdown">

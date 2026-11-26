@@ -55,9 +55,12 @@ if (isset($_POST["excluir"]) && $id > 0) {
 // Busca os dados do trem para exibição
 $trem = null;
 if ($id > 0) {
-    $sql = "SELECT * FROM Trem WHERE id_trem = $id";
-    $resultado = mysqli_query($conexao, $sql);
-    $trem = mysqli_fetch_assoc($resultado);
+    $sql = "SELECT * FROM Trem WHERE id_trem = ?";
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+    $trem = $resultado->fetch_assoc();
 }
 
 // Se não encontrar o trem, redireciona para a lista
@@ -94,6 +97,7 @@ if (!$trem) {
                     <li class="nav-item mx-3"><a class="nav-link" href="../rotas/tela-lista-rotas.php">Rotas</a></li>
                     <li class="nav-item mx-3"><a class="nav-link" href="../funcionarios/funcionarios-cadastrados.php">Funcionário</a></li>
                     <li class="nav-item mx-3"><a class="nav-link" href="../relatorios/tela-relatorios.php">Relatórios</a></li>
+                    <li class="nav-item mx-3"><a class="nav-link" href="../cep/consulta-cep.php">CEP</a></li>
 
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
